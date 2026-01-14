@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizizi Program | CFH Chapel</title>
+    <link rel="canonical" href="https://www.cfhchapel.cc/mizizi"/>
+    <meta name="description" content="Mizizi is a 16-week discipleship journey to help you deepen your faith, discover your purpose, and get rooted in Christ.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cfh-dark': '#1F2937',    
+                        'cfh-dark-lighter': '#2c3a4d', 
+                        'cfh-green': '#4CAF50',   
+                        'cfh-green-hover': '#45a049', 
+                        'cfh-gold': '#FFC107',    
+                        'cfh-gold-hover': '#e0a800', 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #1F2937; color: #f3f4f6; }
+        .bg-video {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.15; 
+        }
+        .glass-card {
+            background-color: rgba(44, 58, 77, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .icon-feature-card {
+            transition: all 0.3s ease;
+        }
+        .icon-feature-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(76, 175, 80, 0.1);
+            border-color: #4CAF50;
+        }
+        .no-underline { text-decoration: none !important; }
+    </style>
+</head>
+<body class="bg-cfh-dark text-gray-100" id="top">
+
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="/Website/Static/JPG/hands-dancing-crowd-SBV-311318519-preview.mp4" type="video/mp4">
+    </video>
+
+    <header class="sticky top-0 z-50 bg-cfh-dark/95 backdrop-blur-md shadow-2xl border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/Website/Templates/Home.html" class="flex items-center group no-underline">
+                <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-14 w-auto sm:h-16 transition-transform group-hover:scale-105">
+                <div class="ml-3 flex flex-col justify-center">
+                    <span class="text-cfh-green font-extrabold text-xl sm:text-2xl leading-none tracking-tight uppercase">CFH CHAPEL</span>
+                    <span class="text-cfh-gold text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-none mt-1">Delivering Hope</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex space-x-1 items-center">
+                <a href="/Website/Templates/Home.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Home</a>
+                <a href="/Website/Templates/visit.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Plan Your Visit</a>
+                <a href="/Website/Templates/About.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">About us</a>
+                <a href="/Website/Templates/Series.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Sermons</a>
+                <a href="/Website/Templates/Ministries.html" class="px-4 py-2 text-white bg-cfh-green rounded-full transition font-medium no-underline">Ministries</a>
+                <a href="/Website/Templates/Payment.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Give</a>
+                <a href="/Website/Templates/Contact.html" class="ml-4 px-6 py-2 border border-cfh-green text-cfh-green rounded-full font-bold hover:bg-cfh-green hover:text-white transition no-underline">Contact Us</a>
+            </div>
+            </div>
+
+            <button class="lg:hidden text-gray-300 p-2" id="mobile-menu-btn">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden lg:hidden bg-cfh-dark border-t border-gray-800 p-4 space-y-2">
+            <a href="/Website/Templates/Home.html" class="block px-4 py-2 text-sm text-white bg-cfh-green hover:bg-cfh-green-hover">Home</a>
+            <a href="/Website/Templates/visit.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Plan Your Visit</a>
+            <a href="/Website/Templates/About.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">About us</a>
+            <a href="/Website/Templates/Series.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Sermons</a>
+            <a href="/Website/Templates/Ministries.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Ministries</a>
+            <a href="/Website/Templates/Payment.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Give</a>
+            <a href="/Website/Templates/Contact.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-20 md:py-32 relative">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
+                    <span class="text-cfh-green">🌱</span> Get Rooted in Christ
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10">
+                    Mizizi is a 16-week discipleship journey designed to help you deepen your faith, discover your purpose, and grow in a supportive community.
+                </p>
+                <a href="/Website/Templates/Program.html" class="inline-block px-10 py-4 bg-cfh-gold text-cfh-dark font-extrabold rounded-full hover:bg-cfh-gold-hover transition-all transform hover:scale-105 shadow-2xl no-underline">
+                    JOIN THE NEXT MIZIZI CLASS <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-20 bg-cfh-dark/60 backdrop-blur-sm border-y border-white/5">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-8">
+                    Mizizi means <span class="text-cfh-green">“roots”</span> — and every disciple needs deep roots.
+                </h2>
+                <p class="text-lg text-gray-400 max-w-4xl mx-auto mb-16">
+                    The Mizizi Program is not just a class — it’s a life-changing experience. Over 16 weeks, you will walk through key foundations of Christian living, from understanding your identity in Christ to applying your faith in everyday life.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <div class="glass-card p-6 rounded-2xl icon-feature-card">
+                        <i class="fas fa-book-bible text-3xl text-cfh-green mb-4"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm">Scripture</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl icon-feature-card">
+                        <i class="fas fa-hands-praying text-3xl text-cfh-green mb-4"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm">Prayer</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl icon-feature-card">
+                        <i class="fas fa-user-group text-3xl text-cfh-green mb-4"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm">Community</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl icon-feature-card">
+                        <i class="fas fa-hand-holding-heart text-3xl text-cfh-green mb-4"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm">Service</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl icon-feature-card">
+                        <i class="fas fa-gift text-3xl text-cfh-green mb-4"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm">Gifts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <img src="/Website/Static/JPG/Mizizi-Logo-copy.png" alt="Mizizi Discipleship" class="rounded-3xl shadow-2xl border border-white/10 ring-8 ring-white/5">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-4xl font-extrabold text-white mb-8">Faith is fruitful when it’s rooted.</h2>
+                        <ul class="space-y-6 list-none p-0">
+                            <li class="flex items-start"><i class="fas fa-leaf text-cfh-green mt-1 mr-4 text-xl"></i><span>Strengthen your relationship with God through prayer & Scripture.</span></li>
+                            <li class="flex items-start"><i class="fas fa-leaf text-cfh-green mt-1 mr-4 text-xl"></i><span>Discover your true identity and purpose in Christ.</span></li>
+                            <li class="flex items-start"><i class="fas fa-leaf text-cfh-green mt-1 mr-4 text-xl"></i><span>Build lasting relationships in a small group community.</span></li>
+                            <li class="flex items-start"><i class="fas fa-leaf text-cfh-green mt-1 mr-4 text-xl"></i><span>Develop habits of generosity, holiness, and service.</span></li>
+                        </ul>
+                        <a href="/Website/Templates/Program.html" class="mt-10 inline-block px-8 py-3 bg-cfh-green text-white font-bold rounded-xl hover:bg-cfh-green-hover transition-all no-underline">Register Today</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-cfh-dark-lighter/50 backdrop-blur-md">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold text-white mb-16">Simple. Practical. Transformational.</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <i class="fas fa-calendar-alt text-cfh-gold text-4xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">16 Weeks</h4>
+                        <p class="text-gray-400 text-sm">Weekly 1-hour gatherings, focused commitment.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <i class="fas fa-users-line text-cfh-gold text-4xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">Small Groups</h4>
+                        <p class="text-gray-400 text-sm">Share, reflect, and grow together in intimacy.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <i class="fas fa-book-open text-cfh-gold text-4xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">Guidebook</h4>
+                        <p class="text-gray-400 text-sm">The Mizizi manual keeps you engaged and learning.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <i class="fas fa-hands text-cfh-gold text-4xl mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">Practical Growth</h4>
+                        <p class="text-gray-400 text-sm">Weekly challenges and accountability for action.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <h4 class="text-2xl font-bold text-cfh-green mb-6 uppercase tracking-widest">Want a quick overview?</h4>
+                    <div class="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white/5">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/nw_DOIEa2EU" title="Mizizi Program Explainer Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white text-center mb-16">Lives Changed Through <span class="text-cfh-green">Mizizi</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-10 rounded-3xl border-l-8 border-cfh-green relative">
+                        <i class="fas fa-quote-left text-4xl text-white/10 absolute top-6 left-6"></i>
+                        <p class="text-xl italic text-gray-200 mb-6">"Mizizi helped me build daily prayer habits and grow in confidence as a believer."</p>
+                        <p class="text-cfh-green font-bold">— Miriam, 2024 Class</p>
+                    </div>
+                    <div class="glass-card p-10 rounded-3xl border-l-8 border-cfh-green relative">
+                        <i class="fas fa-quote-left text-4xl text-white/10 absolute top-6 left-6"></i>
+                        <p class="text-xl italic text-gray-200 mb-6">"Through Mizizi, I discovered my spiritual gifts and now serve with purpose in my church."</p>
+                        <p class="text-cfh-green font-bold">— Kevin, 2025 Class</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-cfh-dark/80">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <div class="glass-card p-12 rounded-[3rem] text-center border-t-8 border-cfh-gold">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Take the Next Step</h2>
+                    <p class="text-xl text-gray-400 mb-10">Don’t just attend church — be connected and live fruitfully. Join the next Mizizi Program and experience the change.</p>
+                    <div class="flex flex-col md:flex-row justify-center gap-6">
+                        <a href="/Website/Templates/Program.html" class="px-10 py-4 bg-cfh-gold text-cfh-dark font-black rounded-xl hover:bg-cfh-gold-hover transition-all no-underline">JOIN MIZIZI NOW</a>
+                        <a href="mailto:cfhmin@gmail.com" class="px-10 py-4 border-2 border-cfh-green text-cfh-green font-black rounded-xl hover:bg-cfh-green hover:text-white transition-all no-underline">CONTACT US</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-cfh-dark pt-16 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Logo" class="h-16">
+                        <span class="text-cfh-green font-bold text-2xl ml-3">CFH CHAPEL</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Delivering Hope.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Quick links</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li><a href="/Website/Templates/About.html" class="hover:text-cfh-green transition text-decoration-none">Our Story</a></li>
+                        <li><a href="/Website/Templates/visit.html" class="hover:text-cfh-green transition text-decoration-none">Plan a Visit</a></li>
+                        <li><a href="/Website/Templates/Series.html" class="hover:text-cfh-green transition text-decoration-none">Latest Sermons</a></li>
+                        <li><a href="/Website/Templates/Ministries.html" class="hover:text-cfh-green transition text-decoration-none">Ministries</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Get in touch</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-cfh-green"></i><span>Ruiru, Kenya</span></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-cfh-green"></i><span>0791 043 805</span></li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-cfh-green"></i><span>Connect@cfhchapel.com</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Follow us</h3>
+                    <div class="flex space-x-5 text-2xl">
+                        <a href="https://facebook.com/cfhchapel" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/cfh_chapel" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@cfh_chapel" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="year"></span> CFH Chapel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+    
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    </script>
+</body>
+</html>

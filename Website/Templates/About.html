@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Cfh Chapel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        // Configure Tailwind to use the custom color palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cfh-dark': '#1F2937',      /* Deep Navy/Dark Gray */
+                        'cfh-dark-lighter': '#2c3a4d', /* For card backgrounds */
+                        'cfh-green': '#4CAF50',     /* Primary Green */
+                        'cfh-green-hover': '#45a049',
+                        'cfh-gold': '#FFC107',      /* Accent Gold (Primary CTA) */
+                        'cfh-gold-hover': '#e0a800', 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1F2937;
+            color: #f3f4f6;
+        }
+        .section-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.2); 
+            border-left-color: #4CAF50;
+        }
+        .value-card {
+            transition: background-color 0.3s ease;
+            border-bottom: 2px solid #2c3a4d;
+        }
+        .value-card:hover {
+            background-color: #263240;
+        }
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.07;
+        }
+        .no-underline { text-decoration: none !important; }
+    </style>
+</head>
+<body class="bg-cfh-dark text-gray-100" id="top">
+
+    <video autoplay muted loop class="bg-video">
+        <source src="/Website/Static/JPG/hands-dancing-crowd-SBV-311318519-preview.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header class="sticky top-0 z-50 bg-cfh-dark/95 backdrop-blur-md shadow-2xl border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/Website/Templates/Home.html" class="flex items-center group no-underline">
+                <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-14 w-auto sm:h-16 transition-transform group-hover:scale-105">
+                <div class="ml-3 flex flex-col justify-center">
+                    <span class="text-cfh-green font-extrabold text-xl sm:text-2xl leading-none tracking-tight uppercase">CFH CHAPEL</span>
+                    <span class="text-cfh-gold text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-none mt-1">Delivering Hope</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex space-x-1 items-center">
+                <a href="/Website/Templates/Home.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Home</a>
+                <a href="/Website/Templates/visit.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Plan Your Visit</a>
+                <a href="/Website/Templates/About.html" class="px-4 py-2 text-white bg-cfh-green rounded-full transition font-medium no-underline">About us</a>
+                <a href="/Website/Templates/Series.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Sermons</a>
+                <a href="/Website/Templates/Ministries.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Ministries</a>
+                <a href="/Website/Templates/Payment.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Give</a>
+                <a href="/Website/Templates/Contact.html" class="ml-4 px-6 py-2 border border-cfh-green text-cfh-green rounded-full font-bold hover:bg-cfh-green hover:text-white transition no-underline">Contact Us</a>
+            </div>
+            <button class="lg:hidden text-gray-300" id="mobile-menu-btn">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden lg:hidden bg-cfh-dark border-b border-gray-800 pb-4">
+            <a href="/Website/Templates/Home.html" class="block px-6 py-3 text-gray-300 no-underline">Home</a>
+            <a href="/Website/Templates/Visit.html" class="block px-6 py-3 text-gray-300 no-underline">Visit</a>
+            <a href="/Website/Templates/About.html" class="block px-6 py-3 text-cfh-green font-bold no-underline">About us</a>
+            <a href="/Website/Templates/Series.html" class="block px-6 py-3 text-gray-300 no-underline">Sermons</a>
+            <a href="/Website/Templates/Payment.html" class="block px-6 py-3 text-gray-300 no-underline">Give</a>
+            <a href="/Website/Templates/Contact.html" class="block px-6 py-3 text-gray-300 no-underline">Contact</a>
+        </div>
+    </header>
+
+    <main class="py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <section class="text-center mb-20 p-8 border-b-2 border-cfh-green/30">
+                <h1 class="text-6xl sm:text-7xl font-extrabold text-white mb-4 leading-tight">
+                    Our Story. Our <span class="text-cfh-green">Faith</span>.
+                </h1>
+                <p class="text-2xl text-gray-300 max-w-4xl mx-auto">
+                    CFH Chapel is a Christ-centered, Bible-believing church committed to raising disciples,
+                    strengthening families, and transforming communities.
+                </p>
+                <p class="mt-4 text-gray-400 text-lg">    
+                    We believe in authentic relationships, intentional discipleship, and serving with
+                    excellence.
+                </p>
+            </section>
+            
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-20">
+                <div class="section-card bg-cfh-dark-lighter rounded-xl p-8 shadow-xl border-l-4 border-cfh-green">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-cross text-4xl text-cfh-gold"></i>
+                        <h2 class="text-3xl font-bold text-white">Our Mission</h2>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                    Delivering Hope by making disciples who grow spiritually, serve passionately, and influence their world for Christ.
+                    </p>
+                </div>
+                <div class="section-card bg-cfh-dark-lighter rounded-xl p-8 shadow-xl border-l-4 border-cfh-gold">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-eye text-4xl text-cfh-gold"></i>
+                        <h2 class="text-3xl font-bold text-white">Our Vision</h2>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                    A family that loves Christ above all, loves each deeply, discovers  our gifts for God’s service.
+                    </p>
+                </div>
+            </section>
+
+            <section class="mb-20">
+                <div class="relative overflow-hidden rounded-2xl shadow-2xl group h-[400px] md:h-[500px]">
+                    <img src="/Website/Static/JPG/Gemini_Generated_Image_b8nfefb8nfefb8nf.png" alt="CFH Chapel Building" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cfh-dark via-cfh-dark/40 to-transparent flex items-end p-8 md:p-12">
+                        <div>
+                            <h2 class="text-4xl font-extrabold text-white mb-2">Our Sanctuary</h2>
+                            <p class="text-cfh-gold text-xl font-semibold">A place of worship, a home for the soul.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-cfh-dark-lighter rounded-xl p-8 md:p-12 mb-20 shadow-2xl">
+                <h2 class="text-4xl font-extrabold text-white text-center mb-10 border-b border-cfh-gold/50 pb-4"> Our Core Beliefs: What Guides Us</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-heart text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Love </h3>
+                        <p class="text-sm text-gray-400">We care and share with one another.</p>
+                    </div>
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-book-open-reader text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Discipleship</h3>
+                        <p class="text-sm text-gray-400">We follow Jesus and intentionally help others follow Him..</p>
+                    </div>
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-award text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Accountability.</h3>
+                        <p class="text-sm text-gray-400">We grow, serve, and build each other</p>
+                    </div>
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-hands-praying text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Devotion</h3>
+                        <p class="text-sm text-gray-400">We commit to prayer, Scripture, and worship.</p>
+                    </div>
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-hand-holding-dollar text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Stewardship</h3>
+                        <p class="text-sm text-gray-400">We use our gifts, time, and resources for God’s glory.</p>
+                    </div>
+                    <div class="value-card p-6 bg-cfh-dark rounded-lg">
+                        <i class="fas fa-star text-cfh-green text-3xl mb-2"></i>
+                        <h3 class="font-bold text-xl text-white">Faith </h3>
+                        <p class="text-sm text-gray-400">We trust God for great things and step out boldly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-cfh-dark-lighter rounded-xl p-8 md:p-12 shadow-lg mb-20 border-l-8 border-cfh-green">
+                <h2 class="text-4xl font-extrabold text-center text-white mb-10">Living Out Our Mission</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-cfh-dark rounded-lg p-6 shadow-md">
+                        <h3 class="text-2xl font-bold text-cfh-green mb-3">Who We Are (Our Identity)</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            CFH Chapel is more than a building; it's a spiritual family. We focus intensely on making disciples through authentic relationships and helping people find their God-given purpose. Every ministry and initiative is designed to help you connect with Jesus and grow in His likeness.
+                        </p>
+                    </div>
+                    <div class="bg-cfh-dark rounded-lg p-6 shadow-md">
+                        <h3 class="text-2xl font-bold text-cfh-green mb-3">Our Focus (Our Action)</h3>
+                        <ul class="space-y-4 text-gray-400">
+                            <li class="flex items-start"><i class="fas fa-people-group text-cfh-gold mr-3 mt-1"></i> <span class="font-semibold text-white">Hope Cells (Small Groups):</span> Building deep, intentional community and spiritual accountability.</li>
+                            <li class="flex items-start"><i class="fas fa-hand-heart text-cfh-gold mr-3 mt-1"></i> <span class="font-semibold text-white">Community Outreach:</span> Active service and social action to meet needs and demonstrate God's love.</li>
+                            <li class="flex items-start"><i class="fas fa-children text-cfh-gold mr-3 mt-1"></i> <span class="font-semibold text-white">Generational Ministries:</span> Investing heavily in powerful youth and children's programs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-16 bg-cfh-dark-lighter text-center">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+                    <h2 class="text-3xl font-extrabold text-white mb-4">YOU BELONG IN THIS FAMILY</h2>
+                    <p class="text-xl text-cfh-gold max-w-2xl mx-auto mb-8">
+                        Whether new to the faith or growing in it, CFH Chapel is a place where you  flourish.
+                    </p>
+                    <a href="/Website/Templates/visit.html" class="px-8 py-3 bg-cfh-green text-white font-bold text-lg rounded-full shadow-xl hover:bg-cfh-green-hover transition duration-300 transform hover:scale-105">
+                        Plan Your First Visit
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-cfh-dark py-12 border-t border-cfh-dark-lighter mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-4 md:mb-0">
+                    <a href="/Website/Templates/Home.html" class="flex items-center space-x-2">
+                        <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-16 w-auto">
+                        <span class="text-cfh-green font-bold">CFH CHAPEL</span>
+                    </a>
+                    <br>
+                    <p class="text-gray-400">Delivering Hope.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/Website/Templates/Home.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Home</a></li>
+                        <li><a href="/Website/Templates/About.html" class="text-gray-400 hover:text-cfh-green transition duration-200">About Us</a></li>
+                        <li><a href="/Website/Templates/Series.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Sermons</a></li>
+                        <li><a href="/Website/Templates/Ministries.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Ministries</a></li>
+                        <li><a href="/Website/Templates/Payment.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Give</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-location-dot w-4 text-center text-cfh-green"></i><span>Ruiru</span></li>
+                        <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-phone w-4 text-center text-cfh-green"></i><span>0791 043 805 | 0720 950 828</span></li>
+                        <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-envelope w-4 text-center text-cfh-green"></i><span>Connect@cfhchapel.com</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Follow Us</h3>
+                    <div class="flex space-x-4 mt-2">
+                        <a href="https://www.facebook.com/cfhchapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://www.tiktok.com/@cfh_chapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-tiktok fa-2x"></i></a>
+                        <a href="https://www.instagram.com/cfh_chapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="text-cfh-green hover:text-white transition duration-200 text-sm font-bold mt-8 inline-block">Back to Top <i class="fas fa-arrow-up ml-1"></i></a>
+            <div class="mt-8 border-t border-cfh-dark-lighter pt-8 text-center text-gray-500">
+                <p>© <span id="currentYear"></span> CFH Chapel. All Rights Reserved.</p>
+                <p>© <span id="currentYear"></span> Developed under legal Contract by Eng_Elijah_Kithinji, Kenya.</p>
+                <p>© <span id="currentYear"></span> Call/Sms +254 706 753 721.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

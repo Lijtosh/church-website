@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Beliefs | CFH Chapel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        // Configure Tailwind to use the custom CFH color palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cfh-dark': '#1F2937',      /* Deep Navy/Dark Gray (Body/Footer) */
+                        'cfh-dark-lighter': '#2c3a4d', /* For card backgrounds/forms */
+                        'cfh-green': '#4CAF50',     /* Primary Green (Accents/Icons/Hover) */
+                        'cfh-green-hover': '#45a049', 
+                        'cfh-gold': '#FFC107',      /* Accent Gold (Primary CTA/Focus Ring) */
+                        'cfh-gold-hover': '#e0a800', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ======================================================= */
+        /* 1. GLOBAL VIDEO BACKGROUND STYLES (FIXED & ENHANCED)    */
+        /* ======================================================= */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Ensure body doesn't cause scrollbar for video */
+            overflow-x: hidden; 
+            background-color: #0d1117; 
+            color: #e5e7eb;
+        }
+
+        .bg-video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2; /* Place behind everything */
+            overflow: hidden;
+        }
+
+        .bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Adjust brightness/opacity for better text contrast */
+            filter: brightness(0.5) blur(1px); 
+        }
+
+        .content-overlay {
+            /* This dark layer sits *on top* of the video but *behind* the content */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Darkens the video */
+            z-index: -1; 
+        }
+        
+        /* 2. CONTENT SECTION STYLES */
+        .header-bg {
+            background-color: rgba(13, 17, 23, 0.95); 
+            backdrop-filter: blur(5px);
+        }
+        /* Custom styling for numbered belief cards */
+        .belief-card { 
+            counter-increment: belief-counter; 
+            transition: all 0.3s ease;
+        }
+        .belief-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7); /* Darker shadow for video background */
+        }
+        .belief-card::before {
+            content: counter(belief-counter);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--cfh-green);
+            color: var(--cfh-dark);
+            font-weight: 900;
+            font-size: 1.125rem; /* text-lg */
+            padding: 0.5rem; /* p-2 */
+            border-top-left-radius: 0.75rem; /* rounded-tl-xl */
+        }
+
+        /* 3. Ensure content background opacity is correct */
+        #main-content {
+            /* This wrapper holds the entire page content */
+            position: relative; 
+            z-index: 10;
+        }
+        /* Set specific dark backgrounds for non-transparent sections */
+        .bg-content-dark {
+            background-color: rgba(15, 20, 26, 0.9); /* Slightly transparent dark for readability */
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <div class="bg-video-wrapper">
+        <video autoplay muted loop class="bg-video">
+            <source src="/Website/Static/JPG/hands-dancing-crowd-SBV-311318519-preview.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="content-overlay"></div>
+
+    <div id="main-content">
+        <header class="sticky top-0 z-50 bg-cfh-dark/95 backdrop-blur-md shadow-2xl border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/Website/Templates/Home.html" class="flex items-center group no-underline">
+                <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-14 w-auto sm:h-16 transition-transform group-hover:scale-105">
+                <div class="ml-3 flex flex-col justify-center">
+                    <span class="text-cfh-green font-extrabold text-xl sm:text-2xl leading-none tracking-tight uppercase">CFH CHAPEL</span>
+                    <span class="text-cfh-gold text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-none mt-1">Delivering Hope</span>
+                </div>
+            </a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="/Website/Templates/Home.html" class="text-gray-300 hover:text-white transition duration-200">Home</a>
+                    <a href="/Website/Templates/visit.html" class="text-gray-300 hover:text-white transition duration-200">Plan Your Visit</a>
+                    <a href="/Website/Templates/About.html" class="text-gray-300 hover:text-white transition duration-200">About us</a>
+                    <a href="/Website/Templates/Series.html" class="text-white bg-cfh-gold px-3 py-2 rounded-md hover:bg-cfh-gold-hover transition duration-300 font-bold">Sermons</a>
+                    <a href="/Website/Templates/Ministries.html" class="text-gray-300 hover:text-white transition duration-200">Ministries</a>
+                    <a href="/Website/Templates/Payment.html" class="text-gray-300 hover:text-white transition duration-200">Give</a>
+                    <a href="/Website/Templates/Contact.html" class="text-gray-300 hover:text-white transition duration-200">Contact Us</a>
+                </div>
+                <button class="md:hidden text-gray-300 hover:text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars h-6 w-6"></i>
+                </button>
+            </nav>
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-900">
+                </div>
+        </header>
+
+        <main>
+            <section class="py-32 bg-content-dark text-center shadow-inner">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-5xl sm:text-6xl font-extrabold text-white mb-4 drop-shadow-lg">
+                        OUR <span class="text-cfh-green">CORE BELIEFS</span>
+                    </h1>
+                    <p class="text-xl text-cfh-gold max-w-3xl mx-auto drop-shadow-md">
+                        We are grounded in Scripture and reflect the historic Christian faith, ensuring a solid foundation for every member.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-20 bg-gray-900/90"> <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style="counter-reset: belief-counter;">
+                        
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-book-bible text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">The Bible</h3>
+                            </div>
+                            <p class="text-gray-400">We believe in God’s inspired, infallible, and authoritative Word—the final standard for faith and life.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-person-praying text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">The Trinity</h3>
+                            </div>
+                            <p class="text-gray-400">We believe in one God eternally existing as Father, Son, and Holy Spirit—three in one.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-cross text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">Jesus Christ</h3>
+                            </div>
+                            <p class="text-gray-400">He is fully God and fully man, our substitutionary sacrifice, and the only Savior of the world.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-hand-holding-heart text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">Salvation</h3>
+                            </div>
+                            <p class="text-gray-400">It is received by grace through faith in Christ alone, resulting in forgiveness and eternal life.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-fire text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">The Holy Spirit</h3>
+                            </div>
+                            <p class="text-gray-400">He lives in all believers, empowering us for godly living, spiritual gifts, and effective service.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-people-group text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">The Church</h3>
+                            </div>
+                            <p class="text-gray-400">We are the Body of Christ united by the Spirit, called to worship and to make disciples of all nations.</p>
+                        </div>
+                        
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-bread-slice text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">Ordinances</h3>
+                            </div>
+                            <p class="text-gray-400">Baptism and Communion are practices that reflect our public faith and obedience to Christ’s commands.</p>
+                        </div>
+
+                        <div class="belief-card relative bg-cfh-dark rounded-xl shadow-2xl p-6 pt-10 border-b-4 border-cfh-gold">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <i class="fas fa-cloud-arrow-up text-2xl text-cfh-green"></i>
+                                <h3 class="text-xl font-bold text-white">The Second Coming</h3>
+                            </div>
+                            <p class="text-gray-400">We believe in the personal and physical return of Christ to receive His Church and establish His reign.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 bg-cfh-dark-lighter/90 text-center"> <h2 class="text-3xl font-extrabold text-white mb-4">Want to Grow in Your Faith?</h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-6">
+                    Our beliefs are the foundation for our discipleship programs and ministries.
+                </p>
+                <a href="/Website/Templates/Leadership.html" class="px-8 py-3 bg-cfh-green text-white font-bold text-lg rounded-full shadow-xl hover:bg-cfh-green-hover transition duration-300">
+                    Meet Our Leaders
+                </a>
+            </section>
+
+        </main>
+        
+        <footer class="bg-cfh-dark py-12 border-t border-cfh-dark-lighter mt-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="mb-4 md:mb-0">
+                        <a href="/Website/Templates/Home.html" class="flex items-center space-x-2">
+                            <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-16 w-auto">
+                            <span class="text-cfh-green font-bold">CFH CHAPEL</span>
+                        </a>
+                        <br>
+                        <p class="text-gray-400">Delivering Hope.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="/Website/Templates/Home.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Home</a></li>
+                            <li><a href="/Website/Templates/About.html" class="text-gray-400 hover:text-cfh-green transition duration-200">About Us</a></li>
+                            <li><a href="/Website/Templates/Series.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Sermons</a></li>
+                            <li><a href="/Website/Templates/Ministries.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Ministries</a></li>
+                            <li><a href="/Website/Templates/Payment.html" class="text-gray-400 hover:text-cfh-green transition duration-200">Give</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-4">Contact Us</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-location-dot w-4 text-center text-cfh-green"></i><span>Ruiru</span></li>
+                            <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-phone w-4 text-center text-cfh-green"></i><span>0791 043 805 | 0720 950 828</span></li>
+                            <li class="flex items-center space-x-3 text-gray-400"><i class="fas fa-envelope w-4 text-center text-cfh-green"></i><span>Connect@cfhchapel.com</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-4">Follow Us</h3>
+                        <div class="flex space-x-4 mt-2">
+                            <a href="https://www.facebook.com/cfhchapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-facebook-f fa-2x"></i></a>
+                            <a href="https://www.tiktok.com/@cfh_chapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-tiktok fa-2x"></i></a>
+                            <a href="https://www.instagram.com/cfh_chapel" class="text-gray-400 hover:text-cfh-green transition duration-200"><i class="fab fa-instagram fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="text-cfh-green hover:text-white transition duration-200 text-sm font-bold mt-8 inline-block">Back to Top <i class="fas fa-arrow-up ml-1"></i></a>
+                <div class="mt-8 border-t border-cfh-dark-lighter pt-8 text-center text-gray-500">
+                    <p>© <span id="currentYear"></span> CFH Chapel. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        // Set current year in the footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Basic mobile menu functionality (optional)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

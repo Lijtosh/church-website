@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Ministry | CFH Chapel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cfh-dark': '#1F2937',    
+                        'cfh-dark-card': '#1a202c', 
+                        'cfh-dark-lighter': '#2c3a4d',
+                        'cfh-green': '#4CAF50',   
+                        'cfh-green-hover': '#45a049', 
+                        'cfh-gold': '#FFC107',    
+                        'cfh-gold-hover': '#e0a800',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #1F2937; color: #e5e7eb; }
+        
+        /* Fixed Video Background */
+        .bg-video { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            object-fit: cover; 
+            z-index: -10; 
+            opacity: 0.35; 
+            filter: grayscale(30%) contrast(110%);
+        }
+
+        .outreach-hero {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .no-underline { text-decoration: none !important; }
+    </style>
+</head>
+<body class="bg-cfh-dark text-gray-100">
+    <a id="top"></a>
+
+    <video autoplay muted loop class="bg-video">
+        <source src="/Website/Static/JPG/hands-dancing-crowd-SBV-311318519-preview.mp4" type="video/mp4">
+    </video>
+    <header class="sticky top-0 z-50 bg-cfh-dark/95 backdrop-blur-md shadow-2xl border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/Website/Templates/Home.html" class="flex items-center group no-underline">
+                <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-14 w-auto sm:h-16 transition-transform group-hover:scale-105">
+                <div class="ml-3 flex flex-col justify-center">
+                    <span class="text-cfh-green font-extrabold text-xl sm:text-2xl leading-none tracking-tight uppercase">CFH CHAPEL</span>
+                    <span class="text-cfh-gold text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-none mt-1">Delivering Hope</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex space-x-1 items-center">
+                <a href="/Website/Templates/Home.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Home</a>
+                <a href="/Website/Templates/About.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">About us</a>
+                <a href="/Website/Templates/Ministries.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Ministries</a>
+                <a href="/Website/Templates/Payment.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Give</a>
+                <a href="/Website/Templates/Contact.html" class="ml-4 px-6 py-2 border border-cfh-green text-cfh-green rounded-full font-bold hover:bg-cfh-green hover:text-white transition no-underline">Contact Us</a>
+            </div>
+            <button class="lg:hidden text-gray-300" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden lg:hidden bg-cfh-dark border-b border-gray-800 pb-4">
+            <a href="/Website/Templates/Home.html" class="block px-6 py-3 text-gray-300 no-underline">Home</a>
+            <a href="/Website/Templates/Ministries.html" class="block px-6 py-3 text-gray-300 no-underline">Ministries</a>
+            <a href="/Website/Templates/Contact.html" class="block px-6 py-3 text-gray-300 no-underline">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="outreach-hero py-24 text-center border-b border-white/5">
+            <div class="container mx-auto px-4">
+                <span class="text-cfh-gold font-bold tracking-widest uppercase mb-4 block">Our Impact</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">Outreach <span class="text-cfh-green">(Ministry)</span></h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                    Sharing the hope of Christ beyond our walls. We are committed to serving the Ruiru community and beyond through tangible acts of love and the message of the Gospel.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-20 bg-cfh-dark-card/50">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-6">Why We Connect</h2>
+                        <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                            At CFH Chapel, we believe that faith without works is dead. Our Outreach Ministry is the hands and feet of Jesus, reaching out to those in need, the lost, and the broken-hearted.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start bg-cfh-dark/50 p-6 rounded-xl border border-white/5">
+                                <div class="bg-cfh-green/20 p-4 rounded-lg mr-4 text-cfh-green">
+                                    <i class="fas fa-utensils text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white">Feeding Programs</h4>
+                                    <p class="text-gray-400">Regularly providing meals and essential supplies to vulnerable families in our local area.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start bg-cfh-dark/50 p-6 rounded-xl border border-white/5">
+                                <div class="bg-cfh-green/20 p-4 rounded-lg mr-4 text-cfh-green">
+                                    <i class="fas fa-bullhorn text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white">Evangelism Missions</h4>
+                                    <p class="text-gray-400">Door-to-door and open-air missions aimed at sharing the Gospel message with clarity and love.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start bg-cfh-dark/50 p-6 rounded-xl border border-white/5">
+                                <div class="bg-cfh-green/20 p-4 rounded-lg mr-4 text-cfh-green">
+                                    <i class="fas fa-graduation-cap text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white">Mentorship & Skills</h4>
+                                    <p class="text-gray-400">Empowering the youth with life skills and spiritual guidance to break cycles of poverty.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cfh-dark-card p-10 rounded-2xl border border-white/10 shadow-2xl backdrop-blur-md">
+                        <h3 class="text-2xl font-bold text-white mb-4">How Can You Help?</h3>
+                        <p class="text-gray-400 mb-8">Whether through your time, your resources, or your prayers, you can make a difference in someone's life today.</p>
+                        
+                        <div class="space-y-4">
+                            <a href="/Website/Templates/Contact.html" class="block w-full py-4 bg-cfh-green text-white text-center font-bold rounded-xl hover:bg-cfh-green-hover transition transform hover:scale-105 no-underline shadow-lg shadow-cfh-green/20">
+                                Volunteer for Next Mission
+                            </a>
+                            <a href="/Website/Templates/Payment.html" class="block w-full py-4 border border-cfh-gold text-cfh-gold text-center font-bold rounded-xl hover:bg-cfh-gold hover:text-cfh-dark transition transform hover:scale-105 no-underline">
+                                Donate to Outreach Fund
+                            </a>
+                        </div>
+                        
+                        <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                            <p class="text-sm text-gray-500 italic">"Go into all the world and preach the gospel to all creation." - Mark 16:15</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-cfh-dark pt-16 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Logo" class="h-16">
+                        <span class="text-cfh-green font-bold text-2xl ml-3">CFH CHAPEL</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Delivering Hope.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Quick links</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li><a href="/Website/Templates/About.html" class="hover:text-cfh-green transition text-decoration-none">Our Story</a></li>
+                        <li><a href="/Website/Templates/visit.html" class="hover:text-cfh-green transition text-decoration-none">Plan a Visit</a></li>
+                        <li><a href="/Website/Templates/Series.html" class="hover:text-cfh-green transition text-decoration-none">Latest Sermons</a></li>
+                        <li><a href="/Website/Templates/Ministries.html" class="hover:text-cfh-green transition text-decoration-none">Ministries</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Get in touch</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-cfh-green"></i><span>Ruiru, Kenya</span></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-cfh-green"></i><span>0791 043 805</span></li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-cfh-green"></i><span>Connect@cfhchapel.com</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Follow us</h3>
+                    <div class="flex space-x-5 text-2xl">
+                        <a href="https://facebook.com/cfhchapel" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/cfh_chapel" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@cfh_chapel" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="year"></span> CFH Chapel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

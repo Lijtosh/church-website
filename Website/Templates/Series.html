@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sermons | CFH Chapel</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cfh-dark': '#1F2937',
+                        'cfh-green': '#4CAF50',
+                        'cfh-green-hover': '#45a049', 
+                        'cfh-gold': '#FFC107',
+                        'cfh-gold-hover': '#e0a800', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0d1117; color: #e5e7eb; overflow-x: hidden; }
+        
+        .bg-video-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -10; opacity: 0.15; filter: grayscale(100%);
+        }
+
+        .sermon-card { 
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem; 
+            overflow: hidden; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: 4px solid #4CAF50; 
+        }
+        .sermon-card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(76, 175, 80, 0.2); border-color: #4CAF50; }
+        
+        .aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+        .aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        
+        .no-underline { text-decoration: none !important; }
+        .footer-social-link { transition: all 0.3s ease; color: white !important; }
+        .footer-social-link:hover { color: #4CAF50 !important; transform: translateY(-3px); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #4CAF50; border-radius: 10px; }
+
+        /* New animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .animate-in {
+            animation: fadeInScale 0.3s ease-out;
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+
+        .sermon-card {
+            animation: slideIn 0.5s ease-out backwards;
+        }
+
+        .sermon-card:nth-child(1) { animation-delay: 0.1s; }
+        .sermon-card:nth-child(2) { animation-delay: 0.2s; }
+        .sermon-card:nth-child(3) { animation-delay: 0.3s; }
+        .sermon-card:nth-child(4) { animation-delay: 0.4s; }
+        .sermon-card:nth-child(5) { animation-delay: 0.5s; }
+        .sermon-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* AI Button glow effect */
+        button:has(i.fa-robot) {
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:has(i.fa-robot)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.5s ease;
+        }
+
+        button:has(i.fa-robot):hover::before {
+            left: 100%;
+        }
+
+        /* Modal animations */
+        #aiModal.hidden, #statsModal.hidden {
+            display: none !important;
+        }
+
+        /* Engagement stats styling */
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Recommendation card hover */
+        .recommendation-item {
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-item:hover {
+            transform: translateX(5px);
+            border-color: #4CAF50;
+        }
+
+        /* Loading animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .shimmer {
+            animation: shimmer 2s infinite;
+            background: linear-gradient(to right, #111 4%, #1a1a1a 25%, #111 47%);
+            background-size: 1000px 100%;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <video autoplay muted loop playsinline class="bg-video-overlay">
+        <source src="/Website/Static/JPG/hands-dancing-crowd-SBV-311318519-preview.mp4" type="video/mp4">
+    </video>
+    <header class="sticky top-0 z-50 bg-cfh-dark/95 backdrop-blur-md shadow-2xl border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="/Website/Templates/Home.html" class="flex items-center group no-underline">
+                <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Chapel Logo" class="h-14 w-auto sm:h-16 transition-transform group-hover:scale-105">
+                <div class="ml-3 flex flex-col justify-center">
+                    <span class="text-cfh-green font-extrabold text-xl sm:text-2xl leading-none tracking-tight uppercase">CFH CHAPEL</span>
+                    <span class="text-cfh-gold text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-none mt-1">Delivering Hope</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex space-x-1 items-center">
+                <a href="/Website/Templates/Home.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Home</a>
+                <a href="/Website/Templates/visit.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Plan Your Visit</a>
+                <a href="/Website/Templates/About.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">About us</a>
+                <a href="/Website/Templates/Series.html" class="px-4 py-2 text-white bg-cfh-green rounded-full transition font-medium no-underline">Sermons</a>
+                <a href="/Website/Templates/Ministries.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Ministries</a>
+                <a href="/Website/Templates/Payment.html" class="px-4 py-2 text-gray-300 hover:text-cfh-green transition font-medium no-underline">Give</a>
+                <a href="/Website/Templates/Contact.html" class="ml-4 px-6 py-2 border border-cfh-green text-cfh-green rounded-full font-bold hover:bg-cfh-green hover:text-white transition no-underline">Contact Us</a>
+            </div>
+
+            <button id="mobile-menu-button" class="lg:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-cfh-dark border-b border-gray-800 lg:hidden flex flex-col p-4 space-y-2 shadow-xl">
+                <a href="/Website/Templates/Home.html" class="px-4 py-3 text-gray-300 hover:bg-gray-800 rounded-lg no-underline">Home</a>
+                <a href="/Website/Templates/visit.html" class="px-4 py-3 text-gray-300 hover:bg-gray-800 rounded-lg no-underline">Plan Your Visit</a>
+                <a href="/Website/Templates/About.html" class="px-4 py-3 text-gray-300 hover:bg-gray-800 rounded-lg no-underline">About us</a>
+                <a href="/Website/Templates/Series.html" class="px-4 py-3 text-white bg-cfh-green rounded-lg no-underline">Sermons</a>
+                <a href="/Website/Templates/Ministries.html" class="px-4 py-3 text-gray-300 hover:bg-gray-800 rounded-lg no-underline">Ministries</a>
+                <a href="/Website/Templates/Payment.html" class="px-4 py-3 text-gray-300 hover:bg-gray-800 rounded-lg no-underline">Give</a>
+                <a href="/Website/Templates/Contact.html" class="px-4 py-3 text-cfh-green font-bold border border-cfh-green rounded-lg no-underline text-center">Contact Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10 pt-16 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-start mb-16">
+                <div class="flex-1">
+                    <div class="text-center mb-8">
+                        <span class="text-cfh-green font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Dive into the Word</span>
+                        <h1 class="text-6xl md:text-8xl font-black mb-6 text-white tracking-tighter">Life-Changing <span class="text-cfh-green">Messages.</span></h1>
+                        <p class="text-gray-400 max-w-2xl mx-auto text-xl leading-relaxed">Grow in faith through practical, spirit-led messages. Stream the latest or explore our full archive below.</p>
+                    </div>
+                </div>
+                <button onclick="openStats()" class="mt-4 px-6 py-3 bg-cfh-gold hover:bg-cfh-gold-hover text-cfh-dark font-bold rounded-xl transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-chart-pie"></i> Your Stats
+                </button>
+            </div>
+
+            <div class="mb-20 relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-cfh-green to-cfh-gold rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative bg-gray-900 border border-gray-800 p-8 md:p-12 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-black text-white mb-8 flex items-center">
+                        <i class="fas fa-fire text-cfh-gold mr-4 animate-pulse"></i> CURRENT SERIES: <span class="ml-3 text-cfh-green">UNSHAKABLE HOPE</span>
+                    </h2>
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="aspect-video rounded-xl overflow-hidden shadow-2xl border-2 border-gray-800">
+                            <iframe src="https://www.youtube.com/embed/cIKx8aiPo5E" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div>
+                            <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                                In a world full of uncertainty, where do you anchor your soul? This powerful series explores the biblical foundation of hope that cannot be shaken by trials or fear.
+                            </p>
+                            <div class="space-y-4 mb-8">
+                                <div class="flex items-center text-gray-400"><i class="fas fa-calendar-check w-8 text-cfh-gold text-xl"></i> <span>Next Message: <strong>Sunday, April 20</strong></span></div>
+                                <div class="flex items-center text-gray-400"><i class="fas fa-user-check w-8 text-cfh-gold text-xl"></i> <span>Speaker: <strong>Pastor Livingstone</strong></span></div>
+                                <div class="flex items-center text-gray-400"><i class="fas fa-clock w-8 text-cfh-gold text-xl"></i> <span>Duration: <strong>4 Weeks</strong></span></div>
+                            </div>
+                            <a href="https://www.youtube.com/@cfhchapel2018" target="_blank" class="inline-block w-full text-center py-4 bg-cfh-green hover:bg-cfh-green-hover text-white font-black rounded-xl transition-all shadow-xl no-underline">
+                                VIEW SERIES PLAYLIST <i class="fas fa-list-ul ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12 bg-gray-800/50 backdrop-blur-md p-6 rounded-2xl border border-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-4 text-gray-500"></i>
+                        <input type="text" id="sermonSearch" onkeyup="filterSermons()" placeholder="Search title or scripture..." 
+                            class="w-full pl-12 p-3.5 rounded-xl bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-cfh-green outline-none transition">
+                    </div>
+                    <select id="topicFilter" onchange="filterSermons()" class="p-3.5 rounded-xl bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-cfh-green outline-none cursor-pointer">
+                        <option value="all">All Topics (Filter)</option>
+                        <option value="Acts Series">Acts Series</option>
+                        <option value="Community">Authentic Community</option>
+                        <option value="Prayer">Prayer & Fasting</option>
+                        <option value="Faith">Faith & Patience</option>
+                        <option value="Generosity">Grace of Giving</option>
+                    </select>
+                    <select id="sortFilter" onchange="filterSermons()" class="p-3.5 rounded-xl bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-cfh-green outline-none cursor-pointer">
+                        <option value="newest">Sort: Newest First</option>
+                        <option value="oldest">Sort: Oldest First</option>
+                    </select>
+                    <button onclick="openAIRecommender()" class="p-3.5 rounded-xl bg-cfh-green hover:bg-cfh-green-hover text-white font-bold transition flex items-center justify-center gap-2">
+                        <i class="fas fa-robot"></i> AI Recommend
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="sermonGrid">
+                
+                <div class="sermon-card" data-topic="Acts Series" data-date="2020-11-03">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/cIKx8aiPo5E" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Acts Series</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">Expect The Promise: Acts 1</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> Pastor Livingstone</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> Acts Chapter 1</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=cIKx8aiPo5E" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sermon-card" data-topic="Community" data-date="2024-03-24">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/qJt08U25x8k" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Super Hope Cell</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">The Power of Community</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> CFH Media Team</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> Acts 2:42-47</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=qJt08U25x8k" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sermon-card" data-topic="Prayer" data-date="2025-11-10">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/UOScf-KqjWY" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Unlock Series</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">Key to Breakthrough</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> CFH Leadership</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> Matthew 6</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=UOScf-KqjWY" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sermon-card" data-topic="Faith" data-date="2020-10-27">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/kkJry5covZE" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Detach Series</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">Rock of Faith</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> CFH Chapel</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> Matthew 7:24-27</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=kkJry5covZE" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sermon-card" data-topic="Faith" data-date="2020-09-15">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/8WBe8tq-npg" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Being Real Series</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">Patience in Trials</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> CFH Media</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> James 1</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=8WBe8tq-npg" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sermon-card" data-topic="Generosity" data-date="2020-06-01">
+                    <div class="aspect-video"><iframe src="https://www.youtube.com/embed/VW5Q-0YcaWA" frameborder="0"></iframe></div>
+                    <div class="p-6">
+                        <span class="text-xs text-cfh-gold uppercase font-black tracking-widest">Grace of Giving</span>
+                        <h3 class="text-2xl font-black mt-2 mb-3 leading-tight">Blessedness of Generosity</h3>
+                        <div class="text-gray-400 text-sm space-y-1 mb-4">
+                            <p><i class="fas fa-user-circle mr-2 text-cfh-green"></i> Pastor Livingstone</p>
+                            <p><i class="fas fa-bible mr-2 text-cfh-green"></i> 2 Corinthians 9:7</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=VW5Q-0YcaWA" target="_blank" class="inline-flex items-center text-cfh-green font-bold no-underline group">
+                            WATCH NOW <i class="fas fa-arrow-right ml-2 transform group-hover:translateX-2 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-20 text-center bg-gradient-to-br from-gray-800 to-cfh-dark p-12 rounded-3xl border border-gray-700 shadow-2xl">
+                <h3 class="text-3xl font-black mb-4">Looking for more?</h3>
+                <p class="text-gray-400 mb-8 max-w-xl mx-auto">Explore over 5 years of spirit-filled messages, worship sets, and highlights on our official YouTube channel.</p>
+                <a href="https://www.youtube.com/@cfhchapel2018" target="_blank" class="px-10 py-4 bg-cfh-gold hover:bg-cfh-gold-hover text-cfh-dark font-black rounded-full transition-transform hover:scale-105 no-underline inline-flex items-center">
+                    <i class="fab fa-youtube mr-3 text-2xl"></i> VISIT YOUTUBE CHANNEL
+                </a>
+            </div>
+        </div>
+    </main>
+
+
+    <footer class="bg-cfh-dark pt-16 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="/Website/Static/JPG/Final Logo ICON.png" alt="CFH Logo" class="h-16">
+                        <span class="text-cfh-green font-bold text-2xl ml-3">CFH CHAPEL</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Delivering Hope.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Quick links</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li><a href="/Website/Templates/About.html" class="hover:text-cfh-green transition text-decoration-none">Our Story</a></li>
+                        <li><a href="/Website/Templates/visit.html" class="hover:text-cfh-green transition text-decoration-none">Plan a Visit</a></li>
+                        <li><a href="/Website/Templates/Series.html" class="hover:text-cfh-green transition text-decoration-none">Latest Sermons</a></li>
+                        <li><a href="/Website/Templates/Ministries.html" class="hover:text-cfh-green transition text-decoration-none">Ministries</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Get in touch</h3>
+                    <ul class="space-y-4 text-gray-400 list-unstyled">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-cfh-green"></i><span>Ruiru, Kenya</span></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-cfh-green"></i><span>0791 043 805</span></li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-cfh-green"></i><span>Connect@cfhchapel.com</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6  tracking-wider">Follow us</h3>
+                    <div class="flex space-x-5 text-2xl">
+                        <a href="https://facebook.com/cfhchapel" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/cfh_chapel" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@cfh_chapel" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="year"></span> CFH Chapel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI RECOMMENDER MODAL -->
+    <div id="aiModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-gray-900 rounded-2xl border-2 border-cfh-green max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in">
+            <div class="sticky top-0 bg-gray-900 border-b border-gray-700 p-6 flex justify-between items-center">
+                <h2 class="text-3xl font-black text-cfh-green flex items-center gap-3">
+                    <i class="fas fa-magic"></i> AI Sermon Recommender
+                </h2>
+                <button onclick="closeAIRecommender()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-8">
+                <div id="aiQuiz" class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fas fa-heart text-cfh-gold"></i> What's on your heart today?
+                        </h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="concern" value="Faith" class="w-5 h-5 text-cfh-green"> 
+                                <span class="ml-3 text-white font-medium">Building my Faith</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="concern" value="Prayer" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Prayer & Breakthrough</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="concern" value="Community" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Relationships & Community</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="concern" value="Generosity" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Giving & Generosity</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fas fa-clock text-cfh-gold"></i> How much time do you have?
+                        </h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="duration" value="short" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Short (5-15 min)</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="duration" value="medium" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Medium (15-45 min)</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition border border-gray-700">
+                                <input type="radio" name="duration" value="long" class="w-5 h-5 text-cfh-green">
+                                <span class="ml-3 text-white font-medium">Long (45+ min)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="generateAIRecommendations()" class="w-full py-4 bg-cfh-gold hover:bg-cfh-gold-hover text-cfh-dark font-black rounded-xl transition flex items-center justify-center gap-2 text-lg">
+                        <i class="fas fa-spark"></i> Get AI Recommendations
+                    </button>
+                </div>
+
+                <div id="aiResults" class="hidden space-y-6">
+                    <div class="bg-cfh-green/10 border border-cfh-green rounded-xl p-6">
+                        <h3 class="text-2xl font-black text-cfh-green mb-4 flex items-center gap-2">
+                            <i class="fas fa-check-circle"></i> Recommended For You
+                        </h3>
+                        <div id="recommendationsList" class="space-y-4"></div>
+                    </div>
+                    <button onclick="resetAIQuiz()" class="w-full py-3 bg-gray-800 hover:bg-gray-700 text-white font-bold rounded-xl transition">
+                        <i class="fas fa-redo"></i> Get Different Recommendations
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENGAGEMENT STATS MODAL -->
+    <div id="statsModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-gray-900 rounded-2xl border-2 border-cfh-gold max-w-2xl w-full shadow-2xl animate-in">
+            <div class="bg-gradient-to-r from-cfh-green to-cfh-gold p-8 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-3xl font-black text-white flex items-center gap-3">
+                        <i class="fas fa-chart-pie"></i> Your Engagement Stats
+                    </h2>
+                    <button onclick="closeStats()" class="text-white text-2xl hover:scale-110">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-8 space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-800 p-6 rounded-xl text-center">
+                        <div class="text-4xl font-black text-cfh-green" id="sermonCount">0</div>
+                        <p class="text-gray-400 mt-2">Sermons Watched</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl text-center">
+                        <div class="text-4xl font-black text-cfh-gold" id="totalMinutes">0</div>
+                        <p class="text-gray-400 mt-2">Minutes Watched</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-3">Top Topics</h3>
+                    <div id="topicStats" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Fix: Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sermon data with additional metadata
+        const sermons = [
+            { title: "Expect The Promise: Acts 1", topic: "Acts Series", date: "2020-11-03", duration: 28, speaker: "Pastor Livingstone" },
+            { title: "The Power of Community", topic: "Community", date: "2024-03-24", duration: 32, speaker: "CFH Media Team" },
+            { title: "Key to Breakthrough", topic: "Prayer", date: "2025-11-10", duration: 35, speaker: "CFH Leadership" },
+            { title: "Rock of Faith", topic: "Faith", date: "2020-10-27", duration: 38, speaker: "CFH Chapel" },
+            { title: "Patience in Trials", topic: "Faith", date: "2020-09-15", duration: 42, speaker: "CFH Media" },
+            { title: "Blessedness of Generosity", topic: "Generosity", date: "2020-06-01", duration: 25, speaker: "Pastor Livingstone" },
+        ];
+
+        // AI Recommender Functions
+        function openAIRecommender() {
+            document.getElementById('aiModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAIRecommender() {
+            document.getElementById('aiModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function generateAIRecommendations() {
+            const concern = document.querySelector('input[name="concern"]:checked')?.value;
+            const duration = document.querySelector('input[name="duration"]:checked')?.value;
+
+            if (!concern || !duration) {
+                alert('Please select both options');
+                return;
+            }
+
+            // Filter sermons based on preferences
+            let recommended = sermons.filter(s => s.topic === concern);
+            
+            if (duration === 'short') {
+                recommended = recommended.filter(s => s.duration <= 30);
+            } else if (duration === 'medium') {
+                recommended = recommended.filter(s => s.duration > 30 && s.duration <= 45);
+            }
+
+            // Show results
+            document.getElementById('aiQuiz').classList.add('hidden');
+            document.getElementById('aiResults').classList.remove('hidden');
+
+            const resultsList = document.getElementById('recommendationsList');
+            resultsList.innerHTML = recommended.length > 0 
+                ? recommended.map(s => `
+                    <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-cfh-green hover:bg-gray-700 transition">
+                        <h4 class="text-lg font-bold text-white">${s.title}</h4>
+                        <p class="text-sm text-gray-400 mt-1">
+                            <i class="fas fa-user mr-1"></i> ${s.speaker} | 
+                            <i class="fas fa-clock mr-1"></i> ${s.duration} min
+                        </p>
+                    </div>
+                `).join('')
+                : '<p class="text-gray-400">No sermons match your preferences. Try adjusting your selections!</p>';
+        }
+
+        function resetAIQuiz() {
+            document.getElementById('aiQuiz').classList.remove('hidden');
+            document.getElementById('aiResults').classList.add('hidden');
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        }
+
+        // Engagement Tracking
+        let watchedSermons = JSON.parse(localStorage.getItem('watchedSermons')) || [];
+
+        function trackSermonWatch(title) {
+            if (!watchedSermons.includes(title)) {
+                watchedSermons.push(title);
+                localStorage.setItem('watchedSermons', JSON.stringify(watchedSermons));
+                updateEngagementStats();
+            }
+        }
+
+        function updateEngagementStats() {
+            const sermonCount = watchedSermons.length;
+            const totalMinutes = watchedSermons.reduce((sum, title) => {
+                const sermon = sermons.find(s => s.title === title);
+                return sum + (sermon?.duration || 0);
+            }, 0);
+
+            document.getElementById('sermonCount').textContent = sermonCount;
+            document.getElementById('totalMinutes').textContent = totalMinutes;
+
+            // Calculate top topics
+            const topicCounts = {};
+            watchedSermons.forEach(title => {
+                const sermon = sermons.find(s => s.title === title);
+                if (sermon) {
+                    topicCounts[sermon.topic] = (topicCounts[sermon.topic] || 0) + 1;
+                }
+            });
+
+            const topicStatsHTML = Object.entries(topicCounts)
+                .sort(([,a], [,b]) => b - a)
+                .map(([topic, count]) => `
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400">${topic}</span>
+                        <div class="flex items-center gap-2">
+                            <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-cfh-green" style="width: ${(count/sermonCount)*100}%"></div>
+                            </div>
+                            <span class="text-cfh-green font-bold">${count}</span>
+                        </div>
+                    </div>
+                `).join('');
+            
+            document.getElementById('topicStats').innerHTML = topicStatsHTML || '<p class="text-gray-400">No sermons watched yet</p>';
+        }
+
+        function openStats() {
+            updateEngagementStats();
+            document.getElementById('statsModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStats() {
+            document.getElementById('statsModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add tracking to sermon links
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href*="youtube.com/watch"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const card = e.target.closest('.sermon-card');
+                    if (card) {
+                        const title = card.querySelector('h3')?.textContent;
+                        if (title) trackSermonWatch(title);
+                    }
+                });
+            });
+        });
+
+        // Sermon Filter Logic with animations
+        function filterSermons() {
+            const searchInput = document.getElementById('sermonSearch').value.toLowerCase();
+            const topicValue = document.getElementById('topicFilter').value;
+            const sortValue = document.getElementById('sortFilter').value;
+            const grid = document.getElementById('sermonGrid');
+            const cards = Array.from(grid.getElementsByClassName('sermon-card'));
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const topic = card.getAttribute('data-topic');
+                const matchesSearch = title.includes(searchInput);
+                const matchesTopic = (topicValue === 'all' || topic === topicValue);
+
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+                if (!(matchesSearch && matchesTopic)) {
+                    card.style.display = "none";
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                } else {
+                    card.style.display = "";
+                }
+            });
+
+            const visibleCards = cards.filter(c => c.style.display !== "none");
+            visibleCards.sort((a, b) => {
+                const dateA = new Date(a.getAttribute('data-date'));
+                const dateB = new Date(b.getAttribute('data-date'));
+                return sortValue === 'newest' ? dateB - dateA : dateA - dateB;
+            });
+            visibleCards.forEach(card => grid.appendChild(card));
+
+            // Show feedback message
+            if (visibleCards.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-gray-400 text-xl">No sermons match your search. Try different filters!</p></div>';
+            }
+        }
+
+        // Initialize engagement stats on page load
+        window.addEventListener('load', () => {
+            updateEngagementStats();
+        });
+
+        // Close modals on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAIRecommender();
+                closeStats();
+            }
+        });
+
+        // Add hover effects to sermon cards
+        document.querySelectorAll('.sermon-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+    </script>
+</body>
+</html>

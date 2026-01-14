@@ -1,0 +1,415 @@
+[
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "base64",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "base64",
+        "description": "base64",
+        "detail": "base64",
+        "documentation": {}
+    },
+    {
+        "label": "hashlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "dotenv_values",
+        "importPath": "flask_dotenv",
+        "description": "flask_dotenv",
+        "isExtraImport": true,
+        "detail": "flask_dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "PayPalProcessor",
+        "importPath": "payment_processors.paypal_processor",
+        "description": "payment_processors.paypal_processor",
+        "isExtraImport": true,
+        "detail": "payment_processors.paypal_processor",
+        "documentation": {}
+    },
+    {
+        "label": "MPesaProcessor",
+        "importPath": "payment_processors.mpesa_processor",
+        "description": "payment_processors.mpesa_processor",
+        "isExtraImport": true,
+        "detail": "payment_processors.mpesa_processor",
+        "documentation": {}
+    },
+    {
+        "label": "PaymentHandler",
+        "importPath": "payment_processors.payment_handler",
+        "description": "payment_processors.payment_handler",
+        "isExtraImport": true,
+        "detail": "payment_processors.payment_handler",
+        "documentation": {}
+    },
+    {
+        "label": "MPesaProcessor",
+        "kind": 6,
+        "importPath": "backend.payment_processors.mpesa_processor",
+        "description": "backend.payment_processors.mpesa_processor",
+        "peekOfCode": "class MPesaProcessor:\n    \"\"\"M-Pesa payment processing using Daraja API\"\"\"\n    def __init__(self, consumer_key: str, consumer_secret: str, passkey: str,\n        shortcode: str, callback_url: str):\n        self.consumer_key = consumer_key\n        self.consumer_secret = consumer_secret\n        self.passkey = passkey\n        self.shortcode = shortcode\n        self.callback_url = callback_url\n        # M-Pesa API endpoints",
+        "detail": "backend.payment_processors.mpesa_processor",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "backend.payment_processors.mpesa_processor",
+        "description": "backend.payment_processors.mpesa_processor",
+        "peekOfCode": "logger = logging.getLogger(__name__)\nclass MPesaProcessor:\n    \"\"\"M-Pesa payment processing using Daraja API\"\"\"\n    def __init__(self, consumer_key: str, consumer_secret: str, passkey: str,\n        shortcode: str, callback_url: str):\n        self.consumer_key = consumer_key\n        self.consumer_secret = consumer_secret\n        self.passkey = passkey\n        self.shortcode = shortcode\n        self.callback_url = callback_url",
+        "detail": "backend.payment_processors.mpesa_processor",
+        "documentation": {}
+    },
+    {
+        "label": "PaymentHandler",
+        "kind": 6,
+        "importPath": "backend.payment_processors.payment_handler",
+        "description": "backend.payment_processors.payment_handler",
+        "peekOfCode": "class PaymentHandler:\n    \"\"\"Manages overall payment operations\"\"\"\n    def __init__(self, paypal_processor, mpesa_processor):\n        self.paypal = paypal_processor\n        self.mpesa = mpesa_processor\n        self.transactions_file = 'data/transactions.json'\n        self.ensure_data_directory()\n    def ensure_data_directory(self):\n        \"\"\"Create data directory if it doesn't exist\"\"\"\n        os.makedirs('data', exist_ok=True)",
+        "detail": "backend.payment_processors.payment_handler",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "backend.payment_processors.payment_handler",
+        "description": "backend.payment_processors.payment_handler",
+        "peekOfCode": "logger = logging.getLogger(__name__)\nclass PaymentHandler:\n    \"\"\"Manages overall payment operations\"\"\"\n    def __init__(self, paypal_processor, mpesa_processor):\n        self.paypal = paypal_processor\n        self.mpesa = mpesa_processor\n        self.transactions_file = 'data/transactions.json'\n        self.ensure_data_directory()\n    def ensure_data_directory(self):\n        \"\"\"Create data directory if it doesn't exist\"\"\"",
+        "detail": "backend.payment_processors.payment_handler",
+        "documentation": {}
+    },
+    {
+        "label": "PayPalProcessor",
+        "kind": 6,
+        "importPath": "backend.payment_processors.paypal_processor",
+        "description": "backend.payment_processors.paypal_processor",
+        "peekOfCode": "class PayPalProcessor:\n    \"\"\"PayPal payment processing\"\"\"\n    def __init__(self, client_id: str, client_secret: str, sandbox: bool = True):\n        self.client_id = client_id\n        self.client_secret = client_secret\n        self.sandbox = sandbox\n        # PayPal API endpoints\n        self.base_url = \"https://api.sandbox.paypal.com\" if sandbox else \"https://api.paypal.com\"\n        self.auth_url = f\"{self.base_url}/v1/oauth2/token\"\n        self.orders_url = f\"{self.base_url}/v2/checkout/orders\"",
+        "detail": "backend.payment_processors.paypal_processor",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "backend.payment_processors.paypal_processor",
+        "description": "backend.payment_processors.paypal_processor",
+        "peekOfCode": "logger = logging.getLogger(__name__)\nclass PayPalProcessor:\n    \"\"\"PayPal payment processing\"\"\"\n    def __init__(self, client_id: str, client_secret: str, sandbox: bool = True):\n        self.client_id = client_id\n        self.client_secret = client_secret\n        self.sandbox = sandbox\n        # PayPal API endpoints\n        self.base_url = \"https://api.sandbox.paypal.com\" if sandbox else \"https://api.paypal.com\"\n        self.auth_url = f\"{self.base_url}/v1/oauth2/token\"",
+        "detail": "backend.payment_processors.paypal_processor",
+        "documentation": {}
+    },
+    {
+        "label": "create_paypal_order",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def create_paypal_order():\n    \"\"\"Create a PayPal order\"\"\"\n    try:\n        data = request.get_json()\n        amount = data.get('amount')\n        description = data.get('description', 'Donation to CFH Chapel')\n        currency = data.get('currency', 'USD')\n        if not amount or float(amount) <= 0:\n            return jsonify({'success': False, 'error': 'Invalid amount'}), 400\n        order_result = paypal_processor.create_order(",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "capture_paypal_order",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def capture_paypal_order():\n    \"\"\"Capture a PayPal order after approval\"\"\"\n    try:\n        data = request.get_json()\n        order_id = data.get('orderID')\n        if not order_id:\n            return jsonify({'success': False, 'error': 'Order ID required'}), 400\n        capture_result = paypal_processor.capture_order(order_id)\n        if capture_result['success']:\n            # Log the transaction",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "paypal_cancel",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def paypal_cancel():\n    \"\"\"Handle PayPal payment cancellation\"\"\"\n    return jsonify({\n        'success': False,\n        'message': 'Payment cancelled by user',\n        'timestamp': datetime.now().isoformat()\n    }), 200\n# ==================== M-PESA ENDPOINTS ====================\n@app.route('/api/mpesa/initiate', methods=['POST'])\ndef initiate_mpesa():",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "initiate_mpesa",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def initiate_mpesa():\n    \"\"\"Initiate an M-Pesa STK Push\"\"\"\n    try:\n        data = request.get_json()\n        phone_number = data.get('phone_number')\n        amount = data.get('amount')\n        if not phone_number or not amount:\n            return jsonify({'success': False, 'error': 'Phone number and amount required'}), 400\n        # Validate phone number format (Kenya)\n        if not phone_number.startswith('254') or len(phone_number) != 12:",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "mpesa_callback",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def mpesa_callback():\n    \"\"\"Handle M-Pesa payment callback\"\"\"\n    try:\n        data = request.get_json()\n        logger.info(f\"M-Pesa callback received: {data}\")\n        result = mpesa_processor.handle_callback(data)\n        if result['success']:\n            payment_handler.log_transaction(\n                payment_method='MPesa',\n                order_id=result.get('transaction_id'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "mpesa_status",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def mpesa_status(transaction_id):\n    \"\"\"Check M-Pesa transaction status\"\"\"\n    try:\n        status_result = mpesa_processor.check_transaction_status(transaction_id)\n        return jsonify(status_result), 200\n    except Exception as e:\n        logger.error(f\"M-Pesa status check error: {str(e)}\")\n        return jsonify({'success': False, 'error': str(e)}), 500\n# ==================== GENERAL ENDPOINTS ====================\n@app.route('/api/payment-methods', methods=['GET'])",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_payment_methods",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_payment_methods():\n    \"\"\"Get available payment methods\"\"\"\n    return jsonify({\n        'success': True,\n        'methods': [\n            {\n                'id': 'paypal',\n                'name': 'PayPal',\n                'description': 'Secure international payments',\n                'currencies': ['USD', 'EUR', 'GBP']",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_transactions",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_transactions():\n    \"\"\"Get donation history (admin only)\"\"\"\n    try:\n        # TODO: Add authentication/authorization\n        transactions = payment_handler.get_recent_transactions(limit=50)\n        return jsonify({\n            'success': True,\n            'transactions': transactions\n        }), 200\n    except Exception as e:",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "health_check",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def health_check():\n    \"\"\"Health check endpoint\"\"\"\n    return jsonify({\n        'status': 'healthy',\n        'timestamp': datetime.now().isoformat()\n    }), 200\n# ==================== ERROR HANDLERS ====================\n@app.errorhandler(404)\ndef not_found(error):\n    return jsonify({'success': False, 'error': 'Endpoint not found'}), 404",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "not_found",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def not_found(error):\n    return jsonify({'success': False, 'error': 'Endpoint not found'}), 404\n@app.errorhandler(500)\ndef server_error(error):\n    logger.error(f\"Server error: {str(error)}\")\n    return jsonify({'success': False, 'error': 'Internal server error'}), 500\nif __name__ == '__main__':\n    # Create logs directory if it doesn't exist\n    os.makedirs('logs', exist_ok=True)\n    # Run the app",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "server_error",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def server_error(error):\n    logger.error(f\"Server error: {str(error)}\")\n    return jsonify({'success': False, 'error': 'Internal server error'}), 500\nif __name__ == '__main__':\n    # Create logs directory if it doesn't exist\n    os.makedirs('logs', exist_ok=True)\n    # Run the app\n    debug_mode = app.config.get('DEBUG', False)\n    app.run(\n        host=app.config.get('FLASK_HOST', '0.0.0.0'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "logger = logging.getLogger(__name__)\n# Create Flask app\napp = Flask(__name__)\nCORS(app)\n# Load environment variables\nconfig = dotenv_values(\".env\")\napp.config.update(config)\n# Initialize payment processors\npaypal_processor = PayPalProcessor(\n    client_id=app.config.get('PAYPAL_CLIENT_ID'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "app = Flask(__name__)\nCORS(app)\n# Load environment variables\nconfig = dotenv_values(\".env\")\napp.config.update(config)\n# Initialize payment processors\npaypal_processor = PayPalProcessor(\n    client_id=app.config.get('PAYPAL_CLIENT_ID'),\n    client_secret=app.config.get('PAYPAL_CLIENT_SECRET'),\n    sandbox=app.config.get('PAYPAL_SANDBOX', True)",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "config",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "config = dotenv_values(\".env\")\napp.config.update(config)\n# Initialize payment processors\npaypal_processor = PayPalProcessor(\n    client_id=app.config.get('PAYPAL_CLIENT_ID'),\n    client_secret=app.config.get('PAYPAL_CLIENT_SECRET'),\n    sandbox=app.config.get('PAYPAL_SANDBOX', True)\n)\nmpesa_processor = MPesaProcessor(\n    consumer_key=app.config.get('MPESA_CONSUMER_KEY'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "paypal_processor",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "paypal_processor = PayPalProcessor(\n    client_id=app.config.get('PAYPAL_CLIENT_ID'),\n    client_secret=app.config.get('PAYPAL_CLIENT_SECRET'),\n    sandbox=app.config.get('PAYPAL_SANDBOX', True)\n)\nmpesa_processor = MPesaProcessor(\n    consumer_key=app.config.get('MPESA_CONSUMER_KEY'),\n    consumer_secret=app.config.get('MPESA_CONSUMER_SECRET'),\n    passkey=app.config.get('MPESA_PASSKEY'),\n    shortcode=app.config.get('MPESA_SHORTCODE'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "mpesa_processor",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "mpesa_processor = MPesaProcessor(\n    consumer_key=app.config.get('MPESA_CONSUMER_KEY'),\n    consumer_secret=app.config.get('MPESA_CONSUMER_SECRET'),\n    passkey=app.config.get('MPESA_PASSKEY'),\n    shortcode=app.config.get('MPESA_SHORTCODE'),\n    callback_url=app.config.get('MPESA_CALLBACK_URL')\n)\npayment_handler = PaymentHandler(paypal_processor, mpesa_processor)\n# ==================== PAYPAL ENDPOINTS ====================\n@app.route('/api/paypal/create-order', methods=['POST'])",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "payment_handler",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "payment_handler = PaymentHandler(paypal_processor, mpesa_processor)\n# ==================== PAYPAL ENDPOINTS ====================\n@app.route('/api/paypal/create-order', methods=['POST'])\ndef create_paypal_order():\n    \"\"\"Create a PayPal order\"\"\"\n    try:\n        data = request.get_json()\n        amount = data.get('amount')\n        description = data.get('description', 'Donation to CFH Chapel')\n        currency = data.get('currency', 'USD')",
+        "detail": "backend.app",
+        "documentation": {}
+    }
+]
