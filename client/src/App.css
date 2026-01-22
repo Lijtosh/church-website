@@ -1,0 +1,7 @@
+/* App-specific styles - minimal, most styling is in index.css and Tailwind */
+
+/* Ensure root doesn't have constrained width or padding that affects full-width layouts */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
